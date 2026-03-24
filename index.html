@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>İngilizce Dersi – Öğrenci Bilgi Formu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rose-gold: #b5786a;
+    --dusty-pink: #d4a5a0;
+    --blush: #e8cdc8;
+    --cream: #faf6f3;
+    --warm-white: #fffcfa;
+    --dark: #3a2e2b;
+    --mid: #7a625d;
+    --light-border: #e2d0cc;
+    --section-bg: #f5ede9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Jost', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #b5786a 0%, #c9948a 50%, #d4a5a0 100%);
+    padding: 52px 32px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.12) 0%, transparent 65%),
+                radial-gradient(ellipse at 75% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+  }
+  .header-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .header-flag { font-size: 2rem; margin-bottom: 10px; letter-spacing: 6px; }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header h1 span {
+    display: block;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    margin-top: 4px;
+  }
+  .header-subtitle {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.04em;
+  }
+  .header-subtitle em {
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.83rem;
+    display: block;
+    margin-top: 3px;
+  }
+  .header-divider {
+    margin: 20px auto 0;
+    width: 60px; height: 1px;
+    background: rgba(255,255,255,0.5);
+  }
+
+  /* FORM CONTAINER */
+  .form-wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 44px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--light-border);
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    background: var(--rose-gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(181,120,106,0.3);
+  }
+  .section-title-block { flex: 1; }
+  .section-title-tr {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--rose-gold);
+    line-height: 1.2;
+  }
+  .section-title-en {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--mid);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--warm-white);
+    border: 1px solid var(--light-border);
+    border-radius: 12px;
+    padding: 22px 24px 20px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .q-card:focus-within {
+    border-color: var(--dusty-pink);
+    box-shadow: 0 4px 20px rgba(181,120,106,0.12);
+  }
+
+  .q-num {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--dusty-pink);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .q-tr {
+    font-family: 'Jost', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .q-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.88rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--mid);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  /* INPUT STYLES */
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 400;
+    color: var(--dark);
+    background: var(--cream);
+    border: 1px solid var(--light-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--rose-gold);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  select { cursor: pointer; }
+
+  /* RADIO & CHECKBOX GROUPS */
+  .choices { display: flex; flex-direction: column; gap: 9px; margin-top: 2px; }
+  .choices.inline { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+
+  .choice-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--light-border);
+    background: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--dark);
+    transition: background 0.15s, border-color 0.15s;
+    line-height: 1.35;
+  }
+  .choice-label:hover { background: var(--blush); border-color: var(--dusty-pink); }
+  .choice-label input[type="radio"],
+  .choice-label input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--rose-gold);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .choice-text-tr { font-weight: 500; }
+  .choice-text-en { font-style: italic; font-size: 0.8rem; color: var(--mid); }
+
+  /* SCALE */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .scale-btn {
+    flex: 1; min-width: 38px;
+    background: var(--cream);
+    border: 1px solid var(--light-border);
+    border-radius: 8px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--mid);
+    transition: all 0.15s;
+    -webkit-appearance: none;
+  }
+  .scale-btn:hover { background: var(--blush); border-color: var(--dusty-pink); color: var(--rose-gold); }
+  .scale-btn.active { background: var(--rose-gold); border-color: var(--rose-gold); color: #fff; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--mid); margin-top: 5px; font-style: italic; }
+
+  /* CHECKBOX GRID */
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+
+  /* TIME GRID */
+  .time-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+
+  /* OTHER FIELD */
+  .other-field { margin-top: 8px; }
+  .other-field input { max-width: 320px; }
+
+  /* SUBMIT */
+  .submit-section {
+    margin-top: 48px;
+    text-align: center;
+    padding: 36px 24px;
+    background: linear-gradient(135deg, #f5ede9, #faf6f3);
+    border-radius: 16px;
+    border: 1px solid var(--light-border);
+  }
+  .submit-section p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--mid);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .submit-section p em {
+    display: block;
+    font-size: 0.88rem;
+    font-family: 'Jost', sans-serif;
+    font-style: italic;
+    color: #aaa;
+    margin-top: 4px;
+  }
+  .submit-btn {
+    margin-top: 18px;
+    background: linear-gradient(135deg, var(--rose-gold), #c9948a);
+    color: #fff;
+    border: none;
+    padding: 14px 52px;
+    border-radius: 50px;
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(181,120,106,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(181,120,106,0.45); }
+
+  /* SUCCESS */
+  .success-banner {
+    display: none;
+    margin-top: 28px;
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #388e3c;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #c4aaa6;
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 540px) {
+    .choices.inline { flex-direction: column; }
+    .check-grid, .time-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-flag">🇹🇷 🇬🇧</div>
+    <h1>
+      İngilizce Dersi – Öğrenci Bilgi Formu
+      <span>English Class – Student Information Form</span>
+    </h1>
+    <div class="header-subtitle">
+      Bu formu lütfen öğrenci ve ebeveyn birlikte doldurun.
+      <em>Please complete this form together — student and parent.</em>
+    </div>
+    <div class="header-divider"></div>
+  </div>
+</div>
+
+<div class="form-wrap">
+<form id="survey" action="https://formspree.io/f/xojkgyrb" method="POST" onsubmit="handleSubmit(event)" novalidate>
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 1 – KİŞİSEL BİLGİLER
+══════════════════════════════════════════════════════ -->
+<div class="section-label">
+  <div class="section-icon">👤</div>
+  <div class="section-title-block">
+    <div class="section-title-tr">KİŞİSEL BİLGİLER</div>
+    <div class="section-title-en">Personal Information</div>
+  </div>
+</div>
+
+<!-- Q1 -->
+<div class="q-card">
+  <div class="q-num">Soru 1 · Question 1</div>
+  <div class="q-tr">Öğrencinin adı ve soyadı nedir?</div>
+  <div class="q-en"><em>What is the student's full name?</em></div>
+  <input type="text" name="q1_student_name" placeholder="Ad Soyad / Full name" />
+</div>
+
+<!-- Q2 -->
+<div class="q-card">
+  <div class="q-num">Soru 2 · Question 2</div>
+  <div class="q-tr">Öğrencinin yaşı kaçtır?</div>
+  <div class="q-en"><em>How old is the student?</em></div>
+  <input type="number" name="q2_age" min="5" max="18" placeholder="Yaş / Age" style="max-width:120px" />
+</div>
+
+<!-- Q3 -->
+<div class="q-card">
+  <div class="q-num">Soru 3 · Question 3</div>
+  <div class="q-tr">Öğrenci hangi sınıfta okumaktadır?</div>
+  <div class="q-en"><em>What grade/class is the student in?</em></div>
+  <select name="q3_grade">
+    <option value="">Seçiniz / Select</option>
+    <option>1. Sınıf / 1st Grade</option>
+    <option>2. Sınıf / 2nd Grade</option>
+    <option>3. Sınıf / 3rd Grade</option>
+    <option>4. Sınıf / 4th Grade</option>
+    <option>5. Sınıf / 5th Grade</option>
+    <option>6. Sınıf / 6th Grade</option>
+    <option>7. Sınıf / 7th Grade</option>
+    <option>8. Sınıf / 8th Grade</option>
+    <option>9. Sınıf / 9th Grade (Lise/High School)</option>
+    <option>10. Sınıf / 10th Grade</option>
+  </select>
+</div>
+
+<!-- Q4 -->
+<div class="q-card">
+  <div class="q-num">Soru 4 · Question 4</div>
+  <div class="q-tr">Ebeveyn / veli adı ve iletişim bilgileri nelerdir?</div>
+  <div class="q-en"><em>Parent / guardian name and contact information?</em></div>
+  <input type="text" name="q4_parent_name" placeholder="İsim / Name" style="margin-bottom:8px"/>
+  <input type="tel" name="q4_parent_phone" placeholder="Telefon / Phone number" style="margin-bottom:8px"/>
+  <input type="email" name="q4_parent_email" placeholder="E-posta / Email address" />
+</div>
+
+<!-- Q5 -->
+<div class="q-card">
+  <div class="q-num">Soru 5 · Question 5</div>
+  <div class="q-tr">Öğrenci okulda İngilizce dersi alıyor mu?</div>
+  <div class="q-en"><em>Is the student currently taking English classes at school?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="radio" name="q5" /><span><span class="choice-text-tr">Evet</span> <span class="choice-text-en">/ Yes</span></span></label>
+    <label class="choice-label"><input type="radio" name="q5" /><span><span class="choice-text-tr">Hayır</span> <span class="choice-text-en">/ No</span></span></label>
+    <label class="choice-label"><input type="radio" name="q5" /><span><span class="choice-text-tr">Bazen / Seçmeli ders</span> <span class="choice-text-en">/ Sometimes / As an elective</span></span></label>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 2 – İNGİLİZCE SEVİYESİ
+══════════════════════════════════════════════════════ -->
+<div class="section-label">
+  <div class="section-icon">📚</div>
+  <div class="section-title-block">
+    <div class="section-title-tr">İNGİLİZCE SEVİYESİ VE GEÇMİŞ DENEYİM</div>
+    <div class="section-title-en">English Level & Background</div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="q-card">
+  <div class="q-num">Soru 6 · Question 6</div>
+  <div class="q-tr">Öğrencinin mevcut İngilizce seviyesi nedir?</div>
+  <div class="q-en"><em>What is the student's current English level?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="radio" name="q6" /><span><span class="choice-text-tr">Hiç bilmiyorum – Yeni başlıyorum</span> <span class="choice-text-en">/ Complete beginner – no prior knowledge</span></span></label>
+    <label class="choice-label"><input type="radio" name="q6" /><span><span class="choice-text-tr">Başlangıç – Birkaç kelime ve cümle biliyorum</span> <span class="choice-text-en">/ Beginner – I know a few words and phrases</span></span></label>
+    <label class="choice-label"><input type="radio" name="q6" /><span><span class="choice-text-tr">Orta altı – Temel konuşabilirim</span> <span class="choice-text-en">/ Elementary – I can manage basic conversations</span></span></label>
+    <label class="choice-label"><input type="radio" name="q6" /><span><span class="choice-text-tr">Orta – Günlük konularda iletişim kurabiliyorum</span> <span class="choice-text-en">/ Intermediate – I can communicate on everyday topics</span></span></label>
+    <label class="choice-label"><input type="radio" name="q6" /><span><span class="choice-text-tr">Orta üstü veya ileri</span> <span class="choice-text-en">/ Upper-intermediate or advanced</span></span></label>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="q-card">
+  <div class="q-num">Soru 7 · Question 7</div>
+  <div class="q-tr">Öğrenci daha önce özel İngilizce dersi aldı mı?</div>
+  <div class="q-en"><em>Has the student previously had private English lessons?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="radio" name="q7" /><span><span class="choice-text-tr">Hayır, hiç almadı</span> <span class="choice-text-en">/ No, never</span></span></label>
+    <label class="choice-label"><input type="radio" name="q7" /><span><span class="choice-text-tr">Evet, kısa bir süre (1-6 ay)</span> <span class="choice-text-en">/ Yes, briefly (1-6 months)</span></span></label>
+    <label class="choice-label"><input type="radio" name="q7" /><span><span class="choice-text-tr">Evet, uzun bir süre (6 ay – 2 yıl)</span> <span class="choice-text-en">/ Yes, for a while (6 months – 2 years)</span></span></label>
+    <label class="choice-label"><input type="radio" name="q7" /><span><span class="choice-text-tr">Evet, birçok yıl</span> <span class="choice-text-en">/ Yes, for many years</span></span></label>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="q-card">
+  <div class="q-num">Soru 8 · Question 8</div>
+  <div class="q-tr">Öğrenci İngilizce öğrenmek için ne kadar süredir çalışıyor?</div>
+  <div class="q-en"><em>How long has the student been studying English in total?</em></div>
+  <input type="text" name="q8_study_duration" placeholder="Örn: 2 yıl / e.g. 2 years" style="max-width:260px"/>
+</div>
+
+<!-- Q9 -->
+<div class="q-card">
+  <div class="q-num">Soru 9 · Question 9</div>
+  <div class="q-tr">İngilizce'nin hangi alanları en iyi olduğunu düşünüyorsunuz? (Birden fazla seçebilirsiniz)</div>
+  <div class="q-en"><em>Which areas of English do you feel strongest in? (Select all that apply)</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox" name="q9_strength[]" value="Reading" /><span><span class="choice-text-tr">Okuma</span> <span class="choice-text-en">/ Reading</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q9_strength[]" value="Writing" /><span><span class="choice-text-tr">Yazma</span> <span class="choice-text-en">/ Writing</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q9_strength[]" value="Listening" /><span><span class="choice-text-tr">Dinleme</span> <span class="choice-text-en">/ Listening</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q9_strength[]" value="Speaking" /><span><span class="choice-text-tr">Konuşma</span> <span class="choice-text-en">/ Speaking</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q9_strength[]" value="Grammar" /><span><span class="choice-text-tr">Dilbilgisi</span> <span class="choice-text-en">/ Grammar</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q9_strength[]" value="Vocabulary" /><span><span class="choice-text-tr">Kelime</span> <span class="choice-text-en">/ Vocabulary</span></span></label>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card">
+  <div class="q-num">Soru 10 · Question 10</div>
+  <div class="q-tr">İngilizce'nin hangi alanları en zor geliyor? (Birden fazla seçebilirsiniz)</div>
+  <div class="q-en"><em>Which areas of English feel most difficult? (Select all that apply)</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox" name="q10_weakness[]" value="Reading" /><span><span class="choice-text-tr">Okuma</span> <span class="choice-text-en">/ Reading</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q10_weakness[]" value="Writing" /><span><span class="choice-text-tr">Yazma</span> <span class="choice-text-en">/ Writing</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q10_weakness[]" value="Listening" /><span><span class="choice-text-tr">Dinleme</span> <span class="choice-text-en">/ Listening</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q10_weakness[]" value="Speaking/Pronunciation" /><span><span class="choice-text-tr">Konuşma / Telaffuz</span> <span class="choice-text-en">/ Speaking / Pronunciation</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q10_weakness[]" value="Grammar" /><span><span class="choice-text-tr">Dilbilgisi</span> <span class="choice-text-en">/ Grammar</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q10_weakness[]" value="Vocabulary" /><span><span class="choice-text-tr">Kelime</span> <span class="choice-text-en">/ Vocabulary</span></span></label>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="q-card">
+  <div class="q-num">Soru 11 · Question 11</div>
+  <div class="q-tr">Öğrenci günlük hayatında İngilizce ile karşılaşıyor mu? (Birden fazla seçebilirsiniz)</div>
+  <div class="q-en"><em>Does the student encounter English in daily life? (Select all that apply)</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="checkbox" name="q11_daily_english[]" value="YouTube" /><span><span class="choice-text-tr">İngilizce video / YouTube izliyor</span> <span class="choice-text-en">/ Watches English videos / YouTube</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q11_daily_english[]" value="Music" /><span><span class="choice-text-tr">İngilizce müzik dinliyor</span> <span class="choice-text-en">/ Listens to English music</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q11_daily_english[]" value="Games" /><span><span class="choice-text-tr">İngilizce oyun oynuyor (video/online)</span> <span class="choice-text-en">/ Plays video/online games in English</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q11_daily_english[]" value="Books" /><span><span class="choice-text-tr">İngilizce kitap veya çizgi roman okuyor</span> <span class="choice-text-en">/ Reads English books or comics</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q11_daily_english[]" value="KnowsSpeaker" /><span><span class="choice-text-tr">İngilizce konuşan birini tanıyor</span> <span class="choice-text-en">/ Knows someone who speaks English</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q11_daily_english[]" value="None" /><span><span class="choice-text-tr">Hayır, genellikle karşılaşmıyor</span> <span class="choice-text-en">/ No, rarely encounters English outside class</span></span></label>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 3 – HEDEFLER VE MOTİVASYON
+══════════════════════════════════════════════════════ -->
+<div class="section-label">
+  <div class="section-icon">🎯</div>
+  <div class="section-title-block">
+    <div class="section-title-tr">HEDEFLER VE MOTİVASYON</div>
+    <div class="section-title-en">Goals & Motivation</div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="q-card">
+  <div class="q-num">Soru 12 · Question 12</div>
+  <div class="q-tr">İngilizce öğrenmekten ne kazanmak istiyorsunuz? (Birden fazla seçebilirsiniz)</div>
+  <div class="q-en"><em>What do you hope to gain from learning English? (Select all that apply)</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="checkbox" name="q12_goals[]" value="SchoolGrades" /><span><span class="choice-text-tr">Okuldaki notlarımı iyileştirmek</span> <span class="choice-text-en">/ Improve grades at school</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q12_goals[]" value="Conversation" /><span><span class="choice-text-tr">Yabancılarla rahatça konuşabilmek</span> <span class="choice-text-en">/ Be able to communicate with foreigners confidently</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q12_goals[]" value="StudyAbroad" /><span><span class="choice-text-tr">Gelecekte yurt dışında okumak / yaşamak</span> <span class="choice-text-en">/ Study or live abroad in the future</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q12_goals[]" value="ExamPrep" /><span><span class="choice-text-tr">Sınav hazırlığı (YDS, IELTS, vb.)</span> <span class="choice-text-en">/ Prepare for an exam (YDS, IELTS, etc.)</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q12_goals[]" value="MediaUnderstanding" /><span><span class="choice-text-tr">İngilizce film ve müziği anlamak</span> <span class="choice-text-en">/ Understand English films and music</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q12_goals[]" value="GamingTech" /><span><span class="choice-text-tr">Oyunlar ve teknoloji için</span> <span class="choice-text-en">/ For gaming and technology</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q12_goals[]" value="Career" /><span><span class="choice-text-tr">İleride daha iyi bir iş bulmak</span> <span class="choice-text-en">/ Find a better career in the future</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q12_goals[]" value="Other" /><span><span class="choice-text-tr">Diğer</span> <span class="choice-text-en">/ Other</span></span></label>
+  </div>
+  <div class="other-field"><input type="text" placeholder="Diğer / Other — lütfen belirtin / please specify" /></div>
+</div>
+
+<!-- Q13 -->
+<div class="q-card">
+  <div class="q-num">Soru 13 · Question 13</div>
+  <div class="q-tr">Önümüzdeki 6 ayda İngilizce ile ilgili en büyük hedefiniz nedir?</div>
+  <div class="q-en"><em>What is your biggest English goal for the next 6 months?</em></div>
+  <textarea name="q13_six_month_goal" placeholder="Kendi cümlelerinizle yazın / Write in your own words…"></textarea>
+</div>
+
+<!-- Q14 -->
+<div class="q-card">
+  <div class="q-num">Soru 14 · Question 14</div>
+  <div class="q-tr">İngilizce öğrenmek için ne kadar motive olduğunuzu düşünüyorsunuz?</div>
+  <div class="q-en"><em>How motivated do you feel about learning English?</em></div>
+  <div class="scale-row" id="scale14"></div>
+  <div class="scale-labels"><span>😐 Hiç motive değil / Not at all</span><span>🔥 Çok hevesliyim / Very motivated</span></div>
+</div>
+
+<!-- Q15 -->
+<div class="q-card">
+  <div class="q-num">Soru 15 · Question 15</div>
+  <div class="q-tr">İngilizce öğrenmeyi seviyor musunuz, yoksa zor mu geliyor?</div>
+  <div class="q-en"><em>Do you enjoy learning English, or do you find it difficult?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="radio" name="q15"/><span><span class="choice-text-tr">Çok seviyorum!</span><span class="choice-text-en">/ I love it!</span></span></label>
+    <label class="choice-label"><input type="radio" name="q15"/><span><span class="choice-text-tr">Genellikle seviyorum</span><span class="choice-text-en">/ I mostly enjoy it</span></span></label>
+    <label class="choice-label"><input type="radio" name="q15"/><span><span class="choice-text-tr">Bazen eğlenceli, bazen zor</span><span class="choice-text-en">/ Sometimes fun, sometimes hard</span></span></label>
+    <label class="choice-label"><input type="radio" name="q15"/><span><span class="choice-text-tr">Genellikle zor geliyor</span><span class="choice-text-en">/ I mostly find it difficult</span></span></label>
+    <label class="choice-label"><input type="radio" name="q15"/><span><span class="choice-text-tr">Hiç sevmiyorum</span><span class="choice-text-en">/ I don't enjoy it at all</span></span></label>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 4 – İLGİ ALANLARI
+══════════════════════════════════════════════════════ -->
+<div class="section-label">
+  <div class="section-icon">⭐</div>
+  <div class="section-title-block">
+    <div class="section-title-tr">İLGİ ALANLARI VE HOBİLER</div>
+    <div class="section-title-en">Interests & Hobbies</div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="q-card">
+  <div class="q-num">Soru 16 · Question 16</div>
+  <div class="q-tr">Öğrencinin en sevdiği konular ve hobiler nelerdir? (Birden fazla seçebilirsiniz)</div>
+  <div class="q-en"><em>What are the student's favourite topics and hobbies? (Select all that apply)</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Sports"/><span><span class="choice-text-tr">Spor</span><span class="choice-text-en">/ Sports</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Music"/><span><span class="choice-text-tr">Müzik</span><span class="choice-text-en">/ Music</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Art"/><span><span class="choice-text-tr">Çizim / Sanat</span><span class="choice-text-en">/ Art / Drawing</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Games"/><span><span class="choice-text-tr">Oyunlar (video/kart)</span><span class="choice-text-en">/ Games (video/card)</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Science"/><span><span class="choice-text-tr">Bilim / Teknoloji</span><span class="choice-text-en">/ Science / Technology</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Animals"/><span><span class="choice-text-tr">Hayvanlar / Doğa</span><span class="choice-text-en">/ Animals / Nature</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Cooking"/><span><span class="choice-text-tr">Yemek pişirme</span><span class="choice-text-en">/ Cooking / Baking</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Reading"/><span><span class="choice-text-tr">Okuma / Hikayeler</span><span class="choice-text-en">/ Reading / Stories</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Movies"/><span><span class="choice-text-tr">Film / Dizi</span><span class="choice-text-en">/ Movies / TV shows</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Dance"/><span><span class="choice-text-tr">Dans / Tiyatro</span><span class="choice-text-en">/ Dance / Drama</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Math"/><span><span class="choice-text-tr">Matematik / Bulmacalar</span><span class="choice-text-en">/ Math / Puzzles</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q16_interests[]" value="Fashion"/><span><span class="choice-text-tr">Moda / Tasarım</span><span class="choice-text-en">/ Fashion / Design</span></span></label>
+  </div>
+  <div class="other-field"><input type="text" name="q16_interests_other" placeholder="Diğer / Other…" /></div>
+</div>
+
+<!-- Q17 -->
+<div class="q-card">
+  <div class="q-num">Soru 17 · Question 17</div>
+  <div class="q-tr">Dersteki hangi aktiviteler sizi en çok mutlu eder? (Birden fazla seçebilirsiniz)</div>
+  <div class="q-en"><em>Which classroom activities do you enjoy most? (Select all that apply)</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Games"/><span><span class="choice-text-tr">Oyunlar ve yarışmalar</span><span class="choice-text-en">/ Games & competitions</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Singing"/><span><span class="choice-text-tr">Şarkı söylemek</span><span class="choice-text-en">/ Singing songs</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Stories"/><span><span class="choice-text-tr">Hikaye okumak / dinlemek</span><span class="choice-text-en">/ Reading or listening to stories</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Conversation"/><span><span class="choice-text-tr">Konuşma alıştırmaları</span><span class="choice-text-en">/ Conversation practice</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Writing"/><span><span class="choice-text-tr">Yazma aktiviteleri</span><span class="choice-text-en">/ Writing activities</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Videos"/><span><span class="choice-text-tr">Video izlemek</span><span class="choice-text-en">/ Watching videos</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Drama"/><span><span class="choice-text-tr">Rol yapma (drama)</span><span class="choice-text-en">/ Role-play / drama</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Vocabulary"/><span><span class="choice-text-tr">Kelime öğrenmek</span><span class="choice-text-en">/ Learning vocabulary</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Grammar"/><span><span class="choice-text-tr">Dilbilgisi alıştırmaları</span><span class="choice-text-en">/ Grammar exercises</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q17_activities[]" value="Projects"/><span><span class="choice-text-tr">Proje ve sunum</span><span class="choice-text-en">/ Projects & presentations</span></span></label>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 5 – PROGRAM VE DERS PLANI
+══════════════════════════════════════════════════════ -->
+<div class="section-label">
+  <div class="section-icon">📅</div>
+  <div class="section-title-block">
+    <div class="section-title-tr">PROGRAM VE DERS PLANLAMA</div>
+    <div class="section-title-en">Schedule & Lesson Planning</div>
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="q-card">
+  <div class="q-num">Soru 18 · Question 18</div>
+  <div class="q-tr">Haftada kaç kez ders almak istersiniz?</div>
+  <div class="q-en"><em>How many times per week would you like to have lessons?</em></div>
+  <div class="choices inline">
+    <label class="choice-label"><input type="radio" name="q18"/><span><span class="choice-text-tr">Haftada 1</span><span class="choice-text-en">/ Once a week</span></span></label>
+    <label class="choice-label"><input type="radio" name="q18"/><span><span class="choice-text-tr">Haftada 2</span><span class="choice-text-en">/ Twice a week</span></span></label>
+    <label class="choice-label"><input type="radio" name="q18"/><span><span class="choice-text-tr">Haftada 3</span><span class="choice-text-en">/ Three times a week</span></span></label>
+    <label class="choice-label"><input type="radio" name="q18"/><span><span class="choice-text-tr">Her gün</span><span class="choice-text-en">/ Every day</span></span></label>
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="q-card">
+  <div class="q-num">Soru 19 · Question 19</div>
+  <div class="q-tr">Her ders ne kadar sürmesini istersiniz?</div>
+  <div class="q-en"><em>How long would you like each lesson to be?</em></div>
+  <div class="choices inline">
+    <label class="choice-label"><input type="radio" name="q19"/><span><span class="choice-text-tr">45 dakika</span><span class="choice-text-en">/ 45 minutes</span></span></label>
+    <label class="choice-label"><input type="radio" name="q19"/><span><span class="choice-text-tr">1 saat</span><span class="choice-text-en">/ 1 hour</span></span></label>
+    <label class="choice-label"><input type="radio" name="q19"/><span><span class="choice-text-tr">1,5 saat</span><span class="choice-text-en">/ 1.5 hours</span></span></label>
+    <label class="choice-label"><input type="radio" name="q19"/><span><span class="choice-text-tr">2 saat</span><span class="choice-text-en">/ 2 hours</span></span></label>
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="q-card">
+  <div class="q-num">Soru 20 · Question 20</div>
+  <div class="q-tr">Hangi günler ders için uygun? (Birden fazla seçebilirsiniz)</div>
+  <div class="q-en"><em>Which days are best for lessons? (Select all that apply)</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Pazartesi</span><span class="choice-text-en">/ Monday</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Salı</span><span class="choice-text-en">/ Tuesday</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Çarşamba</span><span class="choice-text-en">/ Wednesday</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Perşembe</span><span class="choice-text-en">/ Thursday</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Cuma</span><span class="choice-text-en">/ Friday</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Cumartesi</span><span class="choice-text-en">/ Saturday</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Pazar</span><span class="choice-text-en">/ Sunday</span></span></label>
+  </div>
+</div>
+
+<!-- Q21 -->
+<div class="q-card">
+  <div class="q-num">Soru 21 · Question 21</div>
+  <div class="q-tr">Günün hangi saatleri ders için en uygun?</div>
+  <div class="q-en"><em>What time of day works best for lessons?</em></div>
+  <div class="choices time-grid">
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Sabah erken (8:00–10:00)</span><span class="choice-text-en">/ Early morning</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Öğleden önce (10:00–12:00)</span><span class="choice-text-en">/ Late morning</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Öğleden sonra (12:00–15:00)</span><span class="choice-text-en">/ Early afternoon</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">İkindi (15:00–17:00)</span><span class="choice-text-en">/ Mid-afternoon</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Akşamüstü (17:00–19:00)</span><span class="choice-text-en">/ Late afternoon</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Akşam (19:00–21:00)</span><span class="choice-text-en">/ Evening</span></span></label>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="q-card">
+  <div class="q-num">Soru 22 · Question 22</div>
+  <div class="q-tr">Derslerin yüz yüze mi yoksa online mı olmasını tercih edersiniz?</div>
+  <div class="q-en"><em>Do you prefer in-person lessons or online lessons?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="radio" name="q22"/><span><span class="choice-text-tr">Yüz yüze tercih ederim</span><span class="choice-text-en">/ I prefer in-person</span></span></label>
+    <label class="choice-label"><input type="radio" name="q22"/><span><span class="choice-text-tr">Online tercih ederim</span><span class="choice-text-en">/ I prefer online</span></span></label>
+    <label class="choice-label"><input type="radio" name="q22"/><span><span class="choice-text-tr">Her ikisi de olur</span><span class="choice-text-en">/ Either is fine</span></span></label>
+    <label class="choice-label"><input type="radio" name="q22"/><span><span class="choice-text-tr">Karma (bazen yüz yüze, bazen online)</span><span class="choice-text-en">/ Hybrid (mix of both)</span></span></label>
+  </div>
+</div>
+
+<!-- Q23 -->
+<div class="q-card">
+  <div class="q-num">Soru 23 · Question 23</div>
+  <div class="q-tr">Öğrencinin ders dışında günde kaç dakika İngilizce çalışabileceğini düşünüyorsunuz?</div>
+  <div class="q-en"><em>How many minutes per day can the student realistically practice English outside of lessons?</em></div>
+  <div class="choices inline">
+    <label class="choice-label"><input type="radio" name="q23"/><span>5–10 dk / min</span></label>
+    <label class="choice-label"><input type="radio" name="q23"/><span>15–20 dk / min</span></label>
+    <label class="choice-label"><input type="radio" name="q23"/><span>30 dk / min</span></label>
+    <label class="choice-label"><input type="radio" name="q23"/><span>45–60+ dk / min</span></label>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 6 – ÖĞRENME TARZI
+══════════════════════════════════════════════════════ -->
+<div class="section-label">
+  <div class="section-icon">🧠</div>
+  <div class="section-title-block">
+    <div class="section-title-tr">ÖĞRENME TARZI</div>
+    <div class="section-title-en">Learning Style & Preferences</div>
+  </div>
+</div>
+
+<!-- Q24 -->
+<div class="q-card">
+  <div class="q-num">Soru 24 · Question 24</div>
+  <div class="q-tr">Nasıl en iyi öğrenirsiniz?</div>
+  <div class="q-en"><em>How do you learn best?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Görsel olarak (resim, grafik, renk)</span><span class="choice-text-en">/ Visually (pictures, charts, colours)</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">İşiterek (ses, müzik, konuşma)</span><span class="choice-text-en">/ By hearing (audio, music, speaking)</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Yaparak (oyun, hareket, uygulama)</span><span class="choice-text-en">/ By doing (games, movement, practice)</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Okuyarak / yazarak</span><span class="choice-text-en">/ By reading and writing</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Tekrar ederek</span><span class="choice-text-en">/ Through repetition</span></span></label>
+  </div>
+</div>
+
+<!-- Q25 -->
+<div class="q-card">
+  <div class="q-num">Soru 25 · Question 25</div>
+  <div class="q-tr">Öğrenci bireysel mi, yoksa grup dersini mi tercih eder?</div>
+  <div class="q-en"><em>Does the student prefer one-on-one lessons or group lessons?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="radio" name="q25"/><span><span class="choice-text-tr">Bireysel ders (sadece ben ve öğretmenim)</span><span class="choice-text-en">/ One-on-one (just me and the teacher)</span></span></label>
+    <label class="choice-label"><input type="radio" name="q25"/><span><span class="choice-text-tr">Küçük grup (2–4 kişi)</span><span class="choice-text-en">/ Small group (2–4 students)</span></span></label>
+    <label class="choice-label"><input type="radio" name="q25"/><span><span class="choice-text-tr">Büyük grup (5+ kişi)</span><span class="choice-text-en">/ Larger group (5+ students)</span></span></label>
+    <label class="choice-label"><input type="radio" name="q25"/><span><span class="choice-text-tr">Fark etmez</span><span class="choice-text-en">/ No preference</span></span></label>
+  </div>
+</div>
+
+<!-- Q26 -->
+<div class="q-card">
+  <div class="q-num">Soru 26 · Question 26</div>
+  <div class="q-tr">Öğrenci ev ödevi yapmayı sever mi?</div>
+  <div class="q-en"><em>Does the student like doing homework?</em></div>
+  <div class="choices inline">
+    <label class="choice-label"><input type="radio" name="q26"/><span><span class="choice-text-tr">Evet, seviyor</span><span class="choice-text-en">/ Yes, enjoys it</span></span></label>
+    <label class="choice-label"><input type="radio" name="q26"/><span><span class="choice-text-tr">Biraz</span><span class="choice-text-en">/ A little</span></span></label>
+    <label class="choice-label"><input type="radio" name="q26"/><span><span class="choice-text-tr">Pek sevmiyor</span><span class="choice-text-en">/ Not really</span></span></label>
+    <label class="choice-label"><input type="radio" name="q26"/><span><span class="choice-text-tr">Hayır, sevmiyor</span><span class="choice-text-en">/ No, dislikes it</span></span></label>
+  </div>
+</div>
+
+<!-- Q27 -->
+<div class="q-card">
+  <div class="q-num">Soru 27 · Question 27</div>
+  <div class="q-tr">Öğrenci hata yaptığında nasıl düzeltilmesini ister?</div>
+  <div class="q-en"><em>How does the student prefer to be corrected when they make a mistake?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="radio" name="q27"/><span><span class="choice-text-tr">Hemen, nazikçe düzeltilmesini ister</span><span class="choice-text-en">/ Corrected immediately and gently</span></span></label>
+    <label class="choice-label"><input type="radio" name="q27"/><span><span class="choice-text-tr">Konuşma bitince düzeltilmesini ister</span><span class="choice-text-en">/ Corrected at the end of the conversation</span></span></label>
+    <label class="choice-label"><input type="radio" name="q27"/><span><span class="choice-text-tr">Soruyla yönlendirilmesini ister</span><span class="choice-text-en">/ Guided with a question to self-correct</span></span></label>
+    <label class="choice-label"><input type="radio" name="q27"/><span><span class="choice-text-tr">Düzeltilmekten rahatsız olur</span><span class="choice-text-en">/ Feels uncomfortable being corrected</span></span></label>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 7 – TEKNOLOJİ VE KAYNAKLAR
+══════════════════════════════════════════════════════ -->
+<div class="section-label">
+  <div class="section-icon">💻</div>
+  <div class="section-title-block">
+    <div class="section-title-tr">TEKNOLOJİ VE KAYNAKLAR</div>
+    <div class="section-title-en">Technology & Resources</div>
+  </div>
+</div>
+
+<!-- Q28 -->
+<div class="q-card">
+  <div class="q-num">Soru 28 · Question 28</div>
+  <div class="q-tr">Öğrencinin erişebildiği cihazlar nelerdir? (Birden fazla seçebilirsiniz)</div>
+  <div class="q-en"><em>What devices does the student have access to? (Select all that apply)</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox" name="q28_devices[]" value="Smartphone"/><span><span class="choice-text-tr">Akıllı telefon</span><span class="choice-text-en">/ Smartphone</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q28_devices[]" value="Tablet"/><span><span class="choice-text-tr">Tablet</span><span class="choice-text-en">/ Tablet</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q28_devices[]" value="Computer"/><span><span class="choice-text-tr">Bilgisayar / Laptop</span><span class="choice-text-en">/ Computer / Laptop</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q28_devices[]" value="None"/><span><span class="choice-text-tr">Hiçbiri</span><span class="choice-text-en">/ None</span></span></label>
+  </div>
+</div>
+
+<!-- Q29 -->
+<div class="q-card">
+  <div class="q-num">Soru 29 · Question 29</div>
+  <div class="q-tr">İnternete güvenilir erişiminiz var mı?</div>
+  <div class="q-en"><em>Do you have reliable internet access?</em></div>
+  <div class="choices inline">
+    <label class="choice-label"><input type="radio" name="q29"/><span><span class="choice-text-tr">Evet, hep var</span><span class="choice-text-en">/ Yes, always</span></span></label>
+    <label class="choice-label"><input type="radio" name="q29"/><span><span class="choice-text-tr">Genellikle var</span><span class="choice-text-en">/ Usually</span></span></label>
+    <label class="choice-label"><input type="radio" name="q29"/><span><span class="choice-text-tr">Bazen kesiliyor</span><span class="choice-text-en">/ Sometimes unreliable</span></span></label>
+    <label class="choice-label"><input type="radio" name="q29"/><span><span class="choice-text-tr">Hayır</span><span class="choice-text-en">/ No</span></span></label>
+  </div>
+</div>
+
+<!-- Q30 -->
+<div class="q-card">
+  <div class="q-num">Soru 30 · Question 30</div>
+  <div class="q-tr">Öğrenci daha önce herhangi bir İngilizce uygulaması veya platformu kullandı mı?</div>
+  <div class="q-en"><em>Has the student used any English learning apps or platforms before?</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox" name="q30_apps[]" value="Duolingo"/><span>Duolingo</span></label>
+    <label class="choice-label"><input type="checkbox" name="q30_apps[]" value="Babbel"/><span>Babbel</span></label>
+    <label class="choice-label"><input type="checkbox" name="q30_apps[]" value="KhanAcademy"/><span>Khan Academy</span></label>
+    <label class="choice-label"><input type="checkbox" name="q30_apps[]" value="BritishCouncil"/><span>British Council</span></label>
+    <label class="choice-label"><input type="checkbox" name="q30_apps[]" value="YouTube"/><span>YouTube</span></label>
+    <label class="choice-label"><input type="checkbox" name="q30_apps[]" value="None"/><span><span class="choice-text-tr">Hayır, hiç kullanmadı</span><span class="choice-text-en">/ None</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q30_apps[]" value="Other"/><span><span class="choice-text-tr">Diğer</span><span class="choice-text-en">/ Other</span></span></label>
+  </div>
+  <div class="other-field"><input type="text" name="q30_apps_other" placeholder="Diğer / Other…" /></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     SECTION 8 – EBEVEYNİN BEKLENTİLERİ
+══════════════════════════════════════════════════════ -->
+<div class="section-label">
+  <div class="section-icon">👨‍👩‍👧</div>
+  <div class="section-title-block">
+    <div class="section-title-tr">EBEVEYNİN BEKLENTİLERİ VE NOTLARI</div>
+    <div class="section-title-en">Parent's Expectations & Notes</div>
+  </div>
+</div>
+
+<!-- Q31 -->
+<div class="q-card">
+  <div class="q-num">Soru 31 · Question 31</div>
+  <div class="q-tr">Ebeveyn olarak çocuğunuzun İngilizce öğrenmesinde en önemli önceliğiniz nedir?</div>
+  <div class="q-en"><em>As a parent, what is your top priority for your child in English learning?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="radio" name="q31"/><span><span class="choice-text-tr">Okul başarısını artırmak</span><span class="choice-text-en">/ Improving academic results at school</span></span></label>
+    <label class="choice-label"><input type="radio" name="q31"/><span><span class="choice-text-tr">Konuşma ve iletişim becerisi</span><span class="choice-text-en">/ Building speaking and communication skills</span></span></label>
+    <label class="choice-label"><input type="radio" name="q31"/><span><span class="choice-text-tr">Gelecekteki fırsatlar için temel atmak</span><span class="choice-text-en">/ Building a foundation for future opportunities</span></span></label>
+    <label class="choice-label"><input type="radio" name="q31"/><span><span class="choice-text-tr">Sınav hazırlığı</span><span class="choice-text-en">/ Exam preparation</span></span></label>
+    <label class="choice-label"><input type="radio" name="q31"/><span><span class="choice-text-tr">Genel özgüven ve kişisel gelişim</span><span class="choice-text-en">/ Overall confidence and personal growth</span></span></label>
+  </div>
+</div>
+
+<!-- Q32 -->
+<div class="q-card">
+  <div class="q-num">Soru 32 · Question 32</div>
+  <div class="q-tr">Öğretmenin çocuğunuzla iletişim kurma yöntemi nasıl olsun?</div>
+  <div class="q-en"><em>How would you like the teacher to communicate with you about your child's progress?</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox" name="q32_communication[]" value="WhatsApp"/><span><span class="choice-text-tr">WhatsApp mesajı</span><span class="choice-text-en">/ WhatsApp message</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q32_communication[]" value="Email"/><span><span class="choice-text-tr">E-posta</span><span class="choice-text-en">/ Email</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q32_communication[]" value="Phone"/><span><span class="choice-text-tr">Telefon görüşmesi</span><span class="choice-text-en">/ Phone call</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q32_communication[]" value="LessonSummary"/><span><span class="choice-text-tr">Ders sonrası kısa özet</span><span class="choice-text-en">/ Short update after each lesson</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q32_communication[]" value="MonthlyReport"/><span><span class="choice-text-tr">Aylık rapor</span><span class="choice-text-en">/ Monthly written report</span></span></label>
+  </div>
+</div>
+
+<!-- Q33 -->
+<div class="q-card">
+  <div class="q-num">Soru 33 · Question 33</div>
+  <div class="q-tr">Öğrencinin dikkat, enerji ya da sağlıkla ilgili bilmemizi gereken özel bir durumu var mı?</div>
+  <div class="q-en"><em>Are there any special needs, health concerns, or attention/energy considerations we should know about?</em></div>
+  <textarea name="q33_special_needs" placeholder="Varsa lütfen açıklayın / Please describe if applicable…"></textarea>
+</div>
+
+<!-- Q34 -->
+<div class="q-card">
+  <div class="q-num">Soru 34 · Question 34</div>
+  <div class="q-tr">Öğrencinin öğrenme güçlüğü veya tanılanmış bir durumu var mı? (İsteğe bağlı)</div>
+  <div class="q-en"><em>Does the student have any diagnosed learning differences? (Optional)</em></div>
+  <div class="choices check-grid">
+    <label class="choice-label"><input type="checkbox" name="q34_learning_diff[]" value="Dyslexia"/><span><span class="choice-text-tr">Disleksi</span><span class="choice-text-en">/ Dyslexia</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q34_learning_diff[]" value="ADHD"/><span><span class="choice-text-tr">DEHB / Dikkat güçlüğü</span><span class="choice-text-en">/ ADHD</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q34_learning_diff[]" value="Autism"/><span><span class="choice-text-tr">Otizm spektrumu</span><span class="choice-text-en">/ Autism spectrum</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q34_learning_diff[]" value="None"/><span><span class="choice-text-tr">Hayır / Bilmiyorum</span><span class="choice-text-en">/ None / Unknown</span></span></label>
+    <label class="choice-label"><input type="checkbox"/><span><span class="choice-text-tr">Diğer</span><span class="choice-text-en">/ Other</span></span></label>
+  </div>
+  <div class="other-field"><input type="text" name="q34_diff_other" placeholder="Diğer / Other…" /></div>
+</div>
+
+<!-- Q35 -->
+<div class="q-card">
+  <div class="q-num">Soru 35 · Question 35</div>
+  <div class="q-tr">Öğrencinin İngilizce öğrenmesinde ebeveyn olarak nasıl destek vermeyi planlıyorsunuz?</div>
+  <div class="q-en"><em>How do you plan to support your child's English learning at home?</em></div>
+  <div class="choices">
+    <label class="choice-label"><input type="checkbox" name="q35_parent_support[]" value="Homework"/><span><span class="choice-text-tr">Ödevlerde yardım ederim</span><span class="choice-text-en">/ Help with homework</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q35_parent_support[]" value="EncourageContent"/><span><span class="choice-text-tr">İngilizce içerik izlemesini teşvik ederim</span><span class="choice-text-en">/ Encourage watching English content</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q35_parent_support[]" value="StudyEnvironment"/><span><span class="choice-text-tr">Çalışma ortamı sağlarım</span><span class="choice-text-en">/ Provide a good study environment</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q35_parent_support[]" value="EnsurePractice"/><span><span class="choice-text-tr">Düzenli pratik yapmasını sağlarım</span><span class="choice-text-en">/ Ensure regular practice</span></span></label>
+    <label class="choice-label"><input type="checkbox" name="q35_parent_support[]" value="LimitedSupport"/><span><span class="choice-text-tr">Destek verme imkânım oldukça sınırlı</span><span class="choice-text-en">/ My support at home is quite limited</span></span></label>
+  </div>
+</div>
+
+<!-- Q36 -->
+<div class="q-card">
+  <div class="q-num">Soru 36 · Question 36</div>
+  <div class="q-tr">İngilizce derslerinde başarı için en büyük engel ne olabilir?</div>
+  <div class="q-en"><em>What do you think could be the biggest challenge or barrier to success in English lessons?</em></div>
+  <textarea name="q36_challenges" placeholder="Düşüncelerinizi paylaşın / Share your thoughts…"></textarea>
+</div>
+
+<!-- Q37 -->
+<div class="q-card">
+  <div class="q-num">Soru 37 · Question 37</div>
+  <div class="q-tr">Öğrencinin güçlü yönleri ve kişilik özellikleri hakkında bize ne söylemek istersiniz?</div>
+  <div class="q-en"><em>What would you like to tell us about the student's strengths and personality?</em></div>
+  <textarea name="q37_personality" placeholder="Örn: Çok meraklı, utangaç ama çalışkan… / e.g. Very curious, shy but hardworking…"></textarea>
+</div>
+
+<!-- Q38 -->
+<div class="q-card">
+  <div class="q-num">Soru 38 · Question 38</div>
+  <div class="q-tr">Genel olarak bu süreçle ilgili sorularınız veya paylaşmak istediğiniz başka bilgiler var mı?</div>
+  <div class="q-en"><em>Do you have any general questions or anything else you'd like us to know?</em></div>
+  <textarea name="q38_additional_notes" placeholder="İstediğiniz her şeyi yazabilirsiniz / Feel free to share anything…"></textarea>
+</div>
+
+
+<!-- SUBMIT -->
+<div class="submit-section">
+  <p>
+    Formu doldurduğunuz için çok teşekkürler!
+    <em>Thank you so much for completing this form.</em>
+  </p>
+  <button type="submit" class="submit-btn">Formu Gönder · Submit Form</button>
+  <div class="success-banner" id="successMsg">
+    ✅ Formunuz başarıyla gönderildi! Yakında sizinle iletişime geçeceğim.<br>
+    <em style="font-size:0.85rem">Your form was submitted successfully! I'll be in touch soon.</em>
+  </div>
+</div>
+
+</form>
+
+<div class="footer">© 2025 · İngilizce Dersleri · Bilgi Formu</div>
+</div>
+
+<script>
+// Scale buttons
+function buildScale(id, num) {
+  const row = document.getElementById(id);
+  if (!row) return;
+  for (let i = 1; i <= num; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'scale-btn';
+    btn.textContent = i;
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+    row.appendChild(btn);
+  }
+}
+buildScale('scale14', 5);
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('survey');
+  const btn = form.querySelector('.submit-btn');
+  btn.textContent = 'Gönderiliyor… / Sending…';
+  btn.disabled = true;
+
+  try {
+    const response = await fetch('https://formspree.io/f/xojkgyrb', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (response.ok) {
+      document.getElementById('successMsg').style.display = 'block';
+      btn.style.display = 'none';
+      window.scrollTo({ top: document.getElementById('successMsg').offsetTop - 60, behavior: 'smooth' });
+    } else {
+      btn.textContent = 'Hata / Error – tekrar deneyin / please try again';
+      btn.disabled = false;
+    }
+  } catch (err) {
+    btn.textContent = 'Hata / Error – tekrar deneyin / please try again';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
